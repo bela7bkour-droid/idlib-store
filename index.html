@@ -5,23 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الإبداع - صمم موقعك بالذكاء الاصطناعي</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#EAF2FF;padding-bottom:92px}
-.top{position:sticky;top:0;z-index:20;background:rgba(74,125,224,.88);backdrop-filter:blur(12px);padding:11px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #FFD700;gap:6px}
-.logo{background:linear-gradient(135deg,#FFD700,#FFE45C);color:#1E3A8A;padding:8px 14px;font-weight:900;font-size:20px;border-radius:12px}
-.topBtn{background:#FFD700;border:0;padding:8px 10px;border-radius:20px;font-weight:900;color:#1E3A8A;font-size:13px}
-.langSel{background:#fff;border:0;padding:8px;border-radius:20px;font-weight:bold;color:#1E3A8A}
-.hero{margin:12px;border-radius:22px;overflow:hidden;position:relative;height:180px;border:2px solid #FFD700}
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#EAF2FF;padding-bottom:115px}
+.top{position:sticky;top:0;z-index:20;background:rgba(74,125,224,.95);padding:8px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #FFD700;gap:6px}
+.logo{background:linear-gradient(135deg,#FFD700,#FFE45C);color:#1E3A8A;padding:7px 12px;font-weight:900;font-size:19px;border-radius:12px}
+.topBtn{background:#FFD700;border:0;padding:7px 10px;border-radius:20px;font-weight:900;color:#1E3A8A;font-size:12px}
+.langSel{background:#fff;border:0;padding:7px;border-radius:20px;font-weight:bold;color:#1E3A8A;max-width:110px}
+.userBadge{background:rgba(255,255,255,.25);color:#fff;padding:6px 8px;border-radius:20px;font-size:11px;max-width:120px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.balanceBox{background:#FFD700;color:#1E3A8A;padding:10px 12px;border-radius:14px;margin:12px;text-align:center;font-weight:900;border:2px solid #1E3A8A}
+.balanceBox span{font-size:22px}
+.hero{margin:12px;border-radius:22px;overflow:hidden;position:relative;height:185px;border:2px solid #FFD700}
 .hero img{width:100%;height:100%;object-fit:cover}
 .hero .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(30,58,138,.92),rgba(74,125,224,.3));display:flex;flex-direction:column;justify-content:flex-end;padding:15px;color:#fff}
-.hero h1{margin:0;font-size:29px} .hero h1 span{color:#FFD700}
-.box{background:rgba(255,255,255,.8);margin:12px;border-radius:20px;padding:15px;border:2px solid rgba(74,125,224,.25)}
+.hero h1{margin:0;font-size:27px} .hero h1 span{color:#FFD700}
+.box{background:#fff;margin:12px;border-radius:20px;padding:15px;border:2px solid rgba(74,125,224,.25)}
 .box h3{margin:0;color:#1E3A8A} .box p{color:#666;font-size:13px}
 .box input,.box select,.box textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #CBD8FF;margin:6px 0}
 .mainBtn{width:100%;background:linear-gradient(135deg,#4A7DE0,#6AA0FF);color:#fff;border:2px solid #FFD700;padding:13px;border-radius:14px;font-weight:900;font-size:16px;margin-top:6px}
-.yBtn{width:100%;background:#FFD700;color:#1E3A8A;border:0;padding:12px;border-radius:12px;font-weight:900;margin-top:6px}
-.rowBtns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.chip{padding:9px 13px;border-radius:20px;border:1px solid #CBD8FF;background:#fff;font-weight:bold;color:#1E3A8A}
+.yBtn{width:100%;background:#FFD700;color:#1E3A8A;border:0;padding:11px;border-radius:12px;font-weight:900;margin-top:6px}
+.gBtn{width:100%;background:#25D366;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:900;margin-top:6px}
+.rowBtns{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.chip{padding:9px 12px;border-radius:20px;border:1px solid #CBD8FF;background:#fff;font-weight:bold;color:#1E3A8A;font-size:13px}
 .chip.active{background:#FFD700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.grid2 button{padding:11px;border-radius:12px;border:1px solid #CBD8FF;background:#fff;font-weight:bold;color:#1E3A8A;font-size:13px}
 .langRow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .langRow button{padding:8px 11px;border-radius:20px;border:1px solid #CBD8FF;background:#fff;font-weight:bold;font-size:12px}
 .langRow button.active{background:#FFD700}
@@ -32,123 +38,12 @@
 .sub{background:#fff;border-radius:16px;padding:13px;border:2px solid #E0E9FF}
 .sub .price{font-size:22px;font-weight:900;color:#1E3A8A}
 .sub button{width:100%;background:#4A7DE0;color:#fff;border:2px solid #FFD700;padding:11px;border-radius:12px;font-weight:900;margin-top:6px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(74,125,224,.94);display:flex;justify-content:space-around;padding:10px;border-top:2px solid #FFD700}
+.prodGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.prod{background:#fff;border-radius:16px;padding:10px;text-align:center;border:1px solid #E0E9FF}
+.prod img{width:100%;height:90px;object-fit:cover;border-radius:12px}
+.prod button{width:100%;background:#FFD700;border:0;padding:8px;border-radius:10px;font-weight:900;margin-top:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(74,125,224,.96);display:flex;justify-content:space-around;padding:8px 4px 10px;border-top:2px solid #FFD700;z-index:30}
 .bottom a{text-align:center;font-size:11px;color:#D9E2FF;text-decoration:none}
 .bottom a.active{color:#FFD700;font-weight:900}
-#side{position:fixed;top:0;right:0;width:85%;max-width:340px;height:100%;background:#fff;z-index:99;transform:translateX(105%);transition:.3s;padding:14px}
-#side.open{transform:translateX(0)} #ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:90} #ov.show{display:block}
-.item{display:block;padding:14px 8px;border-bottom:1px solid #eee;color:#1E3A8A;text-decoration:none;font-weight:bold}
-.page{display:none} .page.active{display:block}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:100;align-items:flex-end;justify-content:center}
-.modal.show{display:flex} .modalBox{background:#fff;width:100%;max-width:430px;border-radius:20px 20px 0 0;padding:18px;max-height:92vh;overflow:auto}
-.modalBox input,.modalBox select{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:6px 0}
-</style>
-</head>
-<body>
-<div id="ov" onclick="closeSide()"></div>
-<div id="side"><div style="text-align:center"><div style="font-size:55px">✨</div><b style="font-size:26px;color:#1E3A8A">الإبداع</b><p>AL IBDAA - صمم موقعك بالذكاء الاصطناعي</p><p style="font-size:12px;color:#888">يوسف يحيى | إدلب - سرمين</p></div>
-<a class="item" href="#" onclick="go('home')">🏠 <span data-t="home">الرئيسية</span></a>
-<a class="item" href="#" onclick="go('builder')">🤖 <span data-t="builder">صمم موقعك</span></a>
-<a class="item" href="#" onclick="go('pay')">💰 <span data-t="pay">طرق الدفع</span></a>
-<a class="item" href="#" onclick="go('subs')">💎 <span data-t="subs">الاشتراكات</span></a>
-<a class="item" href="#" onclick="openLogin()">🔐 <span data-t="login">تسجيل دخول</span></a></div>
-
-<div class="top"><button class="topBtn" onclick="openSide()">☰</button><select class="langSel" id="langTop" onchange="setLang(this.value)"><option value="ar">🌐 عربي</option><option value="en">🌐 English</option><option value="tr">🌐 Türkçe</option><option value="fr">🌐 Français</option><option value="de">🌐 Deutsch</option><option value="es">🌐 Español</option><option value="ru">🌐 Русский</option><option value="ku">🌐 Kurdî</option><option value="fa">🌐 فارسی</option><option value="ur">🌐 اردو</option><option value="zh">🌐 中文</option><option value="pt">🌐 Português</option></select><div id="userTop" style="color:#fff;font-weight:bold;font-size:12px">زائر</div><div class="logo">✨ الإبداع</div></div>
-
-<div id="home" class="page active">
-<div class="hero"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80"><div class="ov"><span style="background:#FFD700;color:#1E3A8A;padding:5px 12px;border-radius:20px;font-weight:900;font-size:12px;display:inline-block;width:fit-content" data-t="offer">🎉 عروض افتتاح موقع الإبداع</span><h1>✨ <span data-t="brand">الإبداع</span> - <span data-t="hero1">صمم موقعك</span> <span style="color:#FFD700" data-t="hero2">بالذكاء الاصطناعي</span></h1><p data-t="heroSub">نصف الموقع مجاناً - والباقي باشتراك شهري</p></div></div>
-
-<div class="box"><h3 data-t="langTitle">🌐 اختار لغتك</h3>
-<div class="langRow" id="langRow">
-<button class="active" onclick="setLang('ar',this)">🇸🇾 عربي</button>
-<button onclick="setLang('en',this)">🇺🇸 English</button>
-<button onclick="setLang('tr',this)">🇹🇷 Türkçe</button>
-<button onclick="setLang('fr',this)">🇫🇷 Français</button>
-<button onclick="setLang('de',this)">🇩🇪 Deutsch</button>
-<button onclick="setLang('es',this)">🇪🇸 Español</button>
-<button onclick="setLang('ru',this)">🇷🇺 Русский</button>
-<button onclick="setLang('ku',this)">Kurdî</button>
-<button onclick="setLang('fa',this)">🇮🇷 فارسی</button>
-<button onclick="setLang('ur',this)">🇵🇰 اردو</button>
-<button onclick="setLang('zh',this)">🇨🇳 中文</button>
-<button onclick="setLang('pt',this)">🇧🇷 Português</button>
-</div></div>
-
-<div class="box">
-<h3 data-t="aiTitle">🤖 مولد المواقع بالذكاء الاصطناعي - الإبداع</h3>
-<p data-t="aiSub">اكتب فكرتك والذكاء الاصطناعي بيولدلك نصف موقعك مجاناً</p>
-<textarea id="prompt" placeholder="مثال: بدي موقع متجر ملابس..."></textarea>
-<div class="rowBtns"><button class="chip active" onclick="pick(this)">🛍️ متجر</button><button class="chip" onclick="pick(this)">🍔 مطعم</button><button class="chip" onclick="pick(this)">💇 صالون</button><button class="chip" onclick="pick(this)">🎮 شحن ألعاب</button></div>
-<button class="mainBtn" onclick="generateAI()" data-t="gen">✨ توليد موقعي مجاناً</button>
-<div id="preview" style="display:none;background:#F2F6FF;border:1px solid #FFD700;border-radius:12px;padding:11px;margin-top:8px"></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="yBtn" onclick="editSite()">✏️ تعديل</button><button class="yBtn" onclick="saveSite()">💾 حفظ</button><button class="yBtn" onclick="publishSite()">🚀 نشر</button><button class="yBtn" onclick="downloadCode()">⬇️ تحميل الكود</button></div>
-</div>
-
-<div class="box"><h3 data-t="subsTitle">💎 اشتراكات الإبداع - عروض الافتتاح</h3></div>
-<div class="subList">
-<div class="sub"><h4>📅 اشتراك أسبوعي</h4><div class="price">9$ / أسبوع</div><button onclick="chooseSub('أسبوعي - 9$')">اشترك الآن</button></div>
-<div class="sub"><h4>📅 اشتراك شهر - الأكثر طلباً 🔥</h4><div class="price">18$ / شهر</div><button onclick="chooseSub('شهري - 18$')">اشترك الآن</button></div>
-<div class="sub"><h4>📅 اشتراك شهرين</h4><div class="price">37$ / شهرين</div><button onclick="chooseSub('شهرين - 37$')">اشترك الآن</button></div>
-<div class="sub"><h4>📅 اشتراك سنوي 👑</h4><div class="price">200$ / سنة</div><button onclick="chooseSub('سنوي - 200$')">اشترك الآن</button></div>
-</div>
-
-<div class="box"><h3>💰 طرق الدفع - الإبداع</h3></div>
-<div class="payCard"><h4>🇸🇾 شام كاش - للي بسوريا</h4><div>الاسم: <b>يوسف يحيى - الإبداع</b></div><div class="code">3d87b5cdbbe6cabc5f452accc368b93e</div><button class="copyBtn" onclick="copyText('3d87b5cdbbe6cabc5f452accc368b93e','Sham Cash')">📋 نسخ - Sham Cash</button><button class="mainBtn" onclick="openPay('شام كاش')">💰 ادفع عبر شام كاش</button></div>
-<div class="payCard"><h4>💎 USDT - TRC20</h4><div>الشبكة: <b>TRC20</b></div><div class="code">TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ</div><button class="copyBtn" onclick="copyText('TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ','USDT')">📋 نسخ - USDT</button><button class="mainBtn" onclick="openPay('USDT')">💎 ادفع عبر USDT</button></div>
-<div class="payCard"><h4>💵 USD - دولار أمريكي</h4><div class="code">USD - Payeer / Western Union - تواصل للتأكيد</div><button class="copyBtn" onclick="copyText('USD - Payeer - الإبداع','USD')">📋 نسخ - USD</button><button class="mainBtn" onclick="openPay('USD')">💵 ادفع عبر USD</button></div>
-<div class="box"><h3>👤 من نحن - الإبداع</h3><p>موقع الإبداع - يوسف يحيى - إدلب، سرمين. بصمم مواقع بالذكاء الاصطناعي، نصف الموقع مجاناً والباقي باشتراك شهري.</p></div>
-</div>
-
-<div id="builder" class="page"><div class="box"><h3>✨ الإبداع - صمم موقعك</h3><button class="mainBtn" onclick="go('home')">ابدأ التصميم</button></div></div>
-<div id="pay" class="page"><div class="box"><h3>💰 طرق الدفع - الإبداع</h3><p>🇸🇾 Sham Cash: 3d87b5cdbbe6cabc5f452accc368b93e<br>💎 USDT: TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ<br>💵 USD: Payeer / Western Union</p></div></div>
-<div id="subs" class="page"><div class="box"><h3>💎 اشتراكات الإبداع</h3><button class="mainBtn" onclick="go('home')">شوف الاشتراكات</button></div></div>
-<div id="orders" class="page"><div class="box"><h3>🛒 طلباتي</h3><p id="myorders">...</p></div></div>
-
-<div id="loginModal" class="modal" onclick="if(event.target.id=='loginModal')closeLogin()"><div class="modalBox"><h3>🔐 تسجيل دخول - الإبداع</h3><button style="width:100%;background:#fff;border:1px solid #ddd;padding:12px;border-radius:12px;font-weight:bold" onclick="loginGoogle()">🟢 دخول عبر Google</button><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button class="yBtn" onclick="loginEmail()">دخول عبر الايميل</button><p onclick="closeLogin()" style="text-align:center;color:#888">إلغاء</p></div></div>
-<div id="payModal" class="modal" onclick="if(event.target.id=='payModal')closePay()"><div class="modalBox"><h3 id="payTitle2">💰 الإبداع</h3><p id="payInfo"></p><select id="subSelect"><option>أسبوعي - 9$</option><option>شهري - 18$</option><option>شهرين - 37$</option><option>سنوي - 200$</option></select><input id="amount" placeholder="المبلغ - مثال: 18"><input id="txid" placeholder="رقم العملية"><button class="yBtn" onclick="confirmPay()">✅ تأكيد الدفع</button><p onclick="closePay()" style="text-align:center;color:#888">إلغاء</p></div></div>
-
-<div class="bottom">
-<a class="active" href="#" onclick="go('home')">🏠<br>الرئيسية</a>
-<a href="#" onclick="go('builder')">🤖<br>صمم موقعك</a>
-<a href="#" onclick="go('pay')">💰<br>طرق الدفع</a>
-<a href="#" onclick="go('subs')">💎<br>اشتراكات</a>
-<a href="#" onclick="openLogin()">👤<br>حسابي</a>
-</div>
-
-<script>
-var T={
-ar:{home:'الرئيسية',builder:'صمم موقعك',pay:'طرق الدفع',subs:'الاشتراكات',login:'تسجيل دخول',offer:'🎉 عروض افتتاح موقع الإبداع',brand:'الإبداع',hero1:'صمم موقعك',hero2:'بالذكاء الاصطناعي',heroSub:'نصف الموقع مجاناً - والباقي باشتراك شهري',langTitle:'🌐 اختار لغتك',aiTitle:'🤖 مولد المواقع بالذكاء الاصطناعي - الإبداع',aiSub:'اكتب فكرتك والذكاء الاصطناعي بيولدلك نصف موقعك مجاناً',gen:'✨ توليد موقعي مجاناً',subsTitle:'💎 اشتراكات الإبداع - عروض الافتتاح'},
-en:{home:'Home',builder:'Build Site',pay:'Payment',subs:'Subscriptions',login:'Login',offer:'🎉 AL IBDAA Opening Offers',brand:'AL IBDAA',hero1:'Build Your Site',hero2:'With AI',heroSub:'Half site FREE - Rest with monthly subscription',langTitle:'🌐 Choose Your Language',aiTitle:'🤖 AI Builder - AL IBDAA',aiSub:'Write your idea, AI builds half your site FREE',gen:'✨ Generate FREE',subsTitle:'💎 AL IBDAA Subscriptions'},
-tr:{home:'Ana Sayfa',builder:'Site Yap',pay:'Ödeme',subs:'Abonelik',login:'Giriş',offer:'🎉 AL IBDAA Açılış Fırsatları',brand:'AL IBDAA',hero1:'Siteni Yap',hero2:'Yapay Zeka ile',heroSub:'Yarısı ÜCRETSİZ - Devamı aylık abonelikle',langTitle:'🌐 Dilini Seç',aiTitle:'🤖 AI Oluşturucu - AL IBDAA',aiSub:'Fikrini yaz, yapay zeka yarısını ÜCRETSİZ yapsın',gen:'✨ ÜCRETSİZ Oluştur',subsTitle:'💎 AL IBDAA Abonelikler'},
-fr:{home:'Accueil',builder:'Créer Site',pay:'Paiement',subs:'Abonnements',login:'Connexion',offer:'🎉 Offres AL IBDAA',brand:'AL IBDAA',hero1:'Crée Ton Site',hero2:'Avec IA',heroSub:'Moitié GRATUITE - Reste avec abonnement',langTitle:'🌐 Choisis Ta Langue',aiTitle:'🤖 Générateur IA - AL IBDAA',aiSub:'Écris ton idée, l’IA crée la moitié GRATUITE',gen:'✨ Générer GRATUIT',subsTitle:'💎 Abonnements AL IBDAA'},
-de:{home:'Start',builder:'Seite Bauen',pay:'Zahlung',subs:'Abos',login:'Login',offer:'🎉 AL IBDAA Angebote',brand:'AL IBDAA',hero1:'Baue Deine Seite',hero2:'Mit KI',heroSub:'Hälfte KOSTENLOS - Rest mit Abo',langTitle:'🌐 Sprache Wählen',aiTitle:'🤖 KI Builder - AL IBDAA',aiSub:'Schreibe deine Idee, KI baut Hälfte KOSTENLOS',gen:'✨ KOSTENLOS Erstellen',subsTitle:'💎 AL IBDAA Abos'},
-es:{home:'Inicio',builder:'Crear Sitio',pay:'Pago',subs:'Suscripciones',login:'Entrar',offer:'🎉 Ofertas AL IBDAA',brand:'AL IBDAA',hero1:'Crea Tu Sitio',hero2:'Con IA',heroSub:'Mitad GRATIS - Resto con suscripción',langTitle:'🌐 Elige Tu Idioma',aiTitle:'🤖 Creador IA - AL IBDAA',aiSub:'Escribe tu idea, la IA crea la mitad GRATIS',gen:'✨ Generar GRATIS',subsTitle:'💎 Suscripciones AL IBDAA'},
-ru:{home:'Главная',builder:'Создать Сайт',pay:'Оплата',subs:'Подписки',login:'Вход',offer:'🎉 Скидки AL IBDAA',brand:'AL IBDAA',hero1:'Создай Свой Сайт',hero2:'С ИИ',heroSub:'Половина БЕСПЛАТНО - Остальное по подписке',langTitle:'🌐 Выбери Язык',aiTitle:'🤖 ИИ Конструктор - AL IBDAA',aiSub:'Напиши идею, ИИ сделает половину БЕСПЛАТНО',gen:'✨ Создать БЕСПЛАТНО',subsTitle:'💎 Подписки AL IBDAA'},
-ku:{home:'Sereke',builder:'Malper Çêke',pay:'Pere',subs:'Abonetî',login:'Têketin',offer:'🎉 Pêşniyarên AL IBDAA',brand:'AL IBDAA',hero1:'Malpera Te Çêke',hero2:'Bi AI',heroSub:'Nîv BELAŞ - Mayî bi abonetî',langTitle:'🌐 Zimanê Te Hilbijêre',aiTitle:'🤖 Çêkerê AI - AL IBDAA',aiSub:'Fikra te binivîse, AI nîv BELAŞ çêdike',gen:'✨ BELAŞ Çêke',subsTitle:'💎 Abonetî AL IBDAA'},
-fa:{home:'خانه',builder:'ساخت سایت',pay:'پرداخت',subs:'اشتراک',login:'ورود',offer:'🎉 پیشنهادهای الإبداع',brand:'الإبداع',hero1:'سایتت را بساز',hero2:'با هوش مصنوعی',heroSub:'نصف سایت رایگان - بقیه با اشتراک',langTitle:'🌐 زبانت را انتخاب کن',aiTitle:'🤖 سازنده الإبداع',aiSub:'ایده‌ات را بنویس، هوش مصنوعی نصف سایت را رایگان می‌سازد',gen:'✨ ساخت رایگان',subsTitle:'💎 اشتراک‌های الإبداع'},
-ur:{home:'ہوم',builder:'سائٹ بنائیں',pay:'ادائیگی',subs:'سبسکرپشن',login:'لاگ ان',offer:'🎉 الإبداع آفرز',brand:'الإبداع',hero1:'اپنی سائٹ بنائیں',hero2:'AI کے ساتھ',heroSub:'آدھی سائٹ مفت - باقی سبسکرپشن سے',langTitle:'🌐 اپنی زبان چنیں',aiTitle:'🤖 الإبداع AI بنانے والا',aiSub:'اپنا آئیڈیا لکھیں، AI آدھی سائٹ مفت بنائے گا',gen:'✨ مفت بنائیں',subsTitle:'💎 الإبداع سبسکرپشنز'},
-zh:{home:'首页',builder:'建站',pay:'支付',subs:'订阅',login:'登录',offer:'🎉 AL IBDAA 开业优惠',brand:'AL IBDAA',hero1:'用AI建站',hero2:'快速建站',heroSub:'一半免费 - 其余按月订阅',langTitle:'🌐 选择语言',aiTitle:'🤖 AI建站 - AL IBDAA',aiSub:'写下想法，AI免费建一半网站',gen:'✨ 免费生成',subsTitle:'💎 AL IBDAA 订阅'},
-pt:{home:'Início',builder:'Criar Site',pay:'Pagamento',subs:'Assinaturas',login:'Entrar',offer:'🎉 Ofertas AL IBDAA',brand:'AL IBDAA',hero1:'Crie Seu Site',hero2:'Com IA',heroSub:'Metade GRÁTIS - Resto com assinatura',langTitle:'🌐 Escolha Seu Idioma',aiTitle:'🤖 Criador IA - AL IBDAA',aiSub:'Escreva sua ideia, a IA cria metade GRÁTIS',gen:'✨ Gerar GRÁTIS',subsTitle:'💎 Assinaturas AL IBDAA'}
-};
-function setLang(l,btn){var d=T[l]||T.ar;var els=document.querySelectorAll('[data-t]');for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-t');if(d[k])els[i].innerText=d[k]}document.documentElement.lang=l;document.documentElement.dir=(l=='ar'||l=='fa'||l=='ur')?'rtl':'ltr';document.getElementById('langTop').value=l;if(btn){var b=document.querySelectorAll('#langRow button');for(var j=0;j<b.length;j++)b[j].classList.remove('active');btn.classList.add('active')}}
-function openSide(){document.getElementById('side').classList.add('open');document.getElementById('ov').classList.add('show')}
-function closeSide(){document.getElementById('side').classList.remove('open');document.getElementById('ov').classList.remove('show')}
-function go(id){var p=document.querySelectorAll('.page');for(var i=0;i<p.length;i++)p[i].classList.remove('active');document.getElementById(id).classList.add('active');closeSide();window.scrollTo(0,0)}
-function pick(el){var b=el.parentElement.querySelectorAll('.chip');for(var i=0;i<b.length;i++)b[i].classList.remove('active');el.classList.add('active')}
-function generateAI(){var t=document.getElementById('prompt').value;if(!t){alert('اكتب فكرتك');return}document.getElementById('preview').style.display='block';document.getElementById('preview').innerHTML='✅ تم إنشاء نصف موقعك مجاناً في الإبداع!<br>'+t}
-function editSite(){alert('تم التعديل ✅')}
-function saveSite(){alert('تم الحفظ في الإبداع ✅')}
-function publishSite(){alert('للنشر في الإبداع اختار اشتراكك')}
-function downloadCode(){alert('تم تحميل كود الإبداع ✅')}
-function chooseSub(s){document.getElementById('myorders').innerHTML='اخترت في الإبداع: '+s;openPay(s)}
-function copyText(txt,name){navigator.clipboard.writeText(txt).then(function(){alert('تم النسخ ✅ '+name)}).catch(function(){prompt('انسخ:',txt)})}
-function openPay(m){document.getElementById('payTitle2').innerHTML='💰 الإبداع - '+m;if(m.indexOf('شام')>-1){document.getElementById('payInfo').innerHTML='Sham Cash:<br><b>3d87b5cdbbe6cabc5f452accc368b93e</b>'}else if(m.indexOf('USDT')>-1){document.getElementById('payInfo').innerHTML='USDT TRC20:<br><b>TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ</b>'}else if(m.indexOf('USD')>-1){document.getElementById('payInfo').innerHTML='USD - Payeer / Western Union'}else{document.getElementById('payInfo').innerHTML='اخترت: '+m}document.getElementById('payModal').classList.add('show')}
-function closePay(){document.getElementById('payModal').classList.remove('show')}
-function confirmPay(){var a=document.getElementById('amount').value;var s=document.getElementById('subSelect').value;var tx=document.getElementById('txid').value;if(!a||!tx){alert('اكتب المبلغ ورقم العملية');return}document.getElementById('myorders').innerHTML='✅ تم استلام دفعك في الإبداع<br>'+s+' - '+a+'$ - رقم العملية: '+tx;closePay();go('orders')}
-function openLogin(){document.getElementById('loginModal').classList.add('show')}
-function closeLogin(){document.getElementById('loginModal').classList.remove('show')}
-function loginGoogle(){var n=prompt('اسمك:','يوسف');if(n){document.getElementById('userTop').innerHTML='👤 '+n;closeLogin()}}
-function loginEmail(){var e=document.getElementById('email').value;if(!e){alert('اكتب ايميلك');return}document.getElementById('userTop').innerHTML='👤 '+e;closeLogin()}
-</script>
-</body>
-                                                                                                                                                                                                                     </html>
+.floatWhats{position:fixed;bottom:80px;left:12px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:40;text-decoration:none}
+.floatTop{position:fixed;bottom
