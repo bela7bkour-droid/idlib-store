@@ -1,52 +1,227 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الإبداع</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#EAF2FF;padding-bottom:90px}.top{position:sticky;top:0;background:#4A7DE0;padding:10px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #FFD700}.logo{background:#FFD700;color:#1E3A8A;padding:7px 12px;font-weight:900;border-radius:12px}.bal{background:#FFD700;color:#1E3A8A;padding:12px;margin:12px;border-radius:14px;text-align:center;font-weight:900}.bal span{font-size:24px}.box{background:#fff;margin:12px;border-radius:18px;padding:14px}.box input,.box select,.box textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #CBD8FF;margin:6px 0}.b{width:100%;background:#4A7DE0;color:#fff;border:2px solid #FFD700;padding:12px;border-radius:12px;font-weight:900;margin-top:6px}.y{width:100%;background:#FFD700;color:#1E3A8A;border:0;padding:12px;border-radius:12px;font-weight:900;margin-top:6px}.g{width:100%;background:#25D366;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:900;margin-top:6px}.chip{padding:8px 12px;border-radius:20px;border:1px solid #CBD8FF;background:#fff;font-weight:700}.chip.on{background:#FFD700}.pay{background:#fff;margin:12px;border-radius:16px;padding:14px}.code{background:#F2F6FF;border:1px dashed #4A7DE0;padding:10px;border-radius:10px;word-break:break-all;margin:8px 0;font-weight:700}.sub{background:#fff;margin:10px 12px;border-radius:16px;padding:13px}.sub button{width:100%;background:#4A7DE0;color:#fff;border:2px solid #FFD700;padding:11px;border-radius:12px;font-weight:900}.prod{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}.p{background:#fff;border-radius:14px;padding:10px;text-align:center}.p img{width:100%;height:90px;object-fit:cover;border-radius:10px}.p button{width:100%;background:#FFD700;border:0;padding:8px;border-radius:10px;font-weight:900;margin-top:5px}.bot{position:fixed;bottom:0;left:0;right:0;background:#4A7DE0;display:flex;justify-content:space-around;padding:10px;border-top:2px solid #FFD700}.bot a{color:#fff;text-decoration:none;text-align:center;font-size:12px}.wa{position:fixed;bottom:75px;left:12px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none}.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:99;align-items:flex-end;justify-content:center}.modal.show{display:flex}.mb{background:#fff;width:100%;max-width:430px;border-radius:20px 20px 0 0;padding:18px;max-height:92vh;overflow:auto}.mb input,.mb select{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:6px 0}.toast{position:fixed;top:65px;left:50%;transform:translateX(-50%);background:#1E3A8A;color:#fff;padding:12px 18px;border-radius:25px;z-index:200;display:none;font-weight:700;text-align:center;max-width:90%}.page{display:none}.page.on{display:block}</style></head><body>
-<div id="toast" class="toast"></div>
-<div class="top"><button style="background:#FFD700;border:0;padding:7px 10px;border-radius:20px;font-weight:900" onclick="go('home')">☰</button><div class="logo">✨ الإبداع</div></div>
-<div id="home" class="page on">
-<div class="bal">💰 رصيدك: <span id="bal">0$</span><br><small id="balS">اشحن رصيدك لتفعيل موقعك</small></div>
-<div class="box"><h3 style="color:#1E3A8A;margin:0">🤖 مولد المواقع - الإبداع</h3><p>اكتب فكرتك - نصف موقعك مجاناً</p><textarea id="prompt" placeholder="مثال: بدي موقع متجر ملابس..."></textarea><input id="siteName" placeholder="اسم موقعك - مثال: متجر النور"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="chip on" onclick="pick(this)">🛍️ متجر</button><button class="chip" onclick="pick(this)">🍔 مطعم</button><button class="chip" onclick="pick(this)">💇 صالون</button><button class="chip" onclick="pick(this)">🎮 شحن ألعاب</button><button class="chip" onclick="pick(this)">🏥 عيادة</button></div><button class="b" onclick="gen()">✨ توليد موقعي مجاناً</button><button class="y" onclick="sur()">🎲 فكرة عشوائية</button><div id="prev" style="display:none;background:#F2F6FF;border:1px solid #FFD700;border-radius:12px;padding:10px;margin-top:8px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px"><button class="y" onclick="openAdd('قسم')">➕ اضافة قسم</button><button class="y" onclick="openAdd('منتج')">🛒 اضافة منتج</button><button class="y" onclick="addX('🖼️ صورة')">🖼️ صورة</button><button class="y" onclick="addX('🎥 فيديو')">🎥 فيديو</button><button class="y" onclick="addX('📍 خريطة')">📍 خريطة</button><button class="y" onclick="addX('⭐ تقييم 5 نجوم')">⭐ تقييم</button><button class="y" onclick="save()">💾 حفظ</button><button class="y" onclick="pub()">🚀 نشر</button></div></div>
-<div class="box"><h3 style="margin:0">🛍️ متجر الإبداع</h3><input placeholder="🔍 ابحث..." oninput="sea(this.value)"></div>
-<div class="prod"><div class="p" data-n="قالب متجر"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400"><b>قالب متجر</b><p>18$</p><button onclick="cart('قالب متجر')">🛒 اضافة</button></div><div class="p" data-n="قالب مطعم"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400"><b>قالب مطعم</b><p>18$</p><button onclick="cart('قالب مطعم')">🛒 اضافة</button></div><div class="p" data-n="قالب صالون"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400"><b>قالب صالون</b><p>18$</p><button onclick="cart('قالب صالون')">🛒 اضافة</button></div><div class="p" data-n="شعار"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=400"><b>شعار احترافي</b><p>10$</p><button onclick="cart('شعار')">🛒 اضافة</button></div></div>
-<div class="box"><h3 style="margin:0">🛒 سلتك: <span id="cc">0</span></h3><p id="cl">السلة فاضية</p><button class="b" onclick="openPay('سلة')">💰 اتمام الطلب</button></div>
-<div class="box"><h3 style="margin:0">💎 اشتراكات الإبداع</h3></div>
-<div class="sub"><b>📅 أسبوعي - 9$</b><button onclick="choose('أسبوعي - 9$')">اشترك الآن</button></div>
-<div class="sub"><b>📅 شهري 🔥 - 18$</b><button onclick="choose('شهري - 18$')">اشترك الآن</button></div>
-<div class="sub"><b>📅 شهرين - 37$</b><button onclick="choose('شهرين - 37$')">اشترك الآن</button></div>
-<div class="sub"><b>📅 سنوي 👑 - 200$</b><button onclick="choose('سنوي - 200$')">اشترك الآن</button></div>
-<div class="box"><h3 style="margin:0">💰 طرق الدفع - الإبداع</h3><p>واتساب: <b>+963997069385</b></p></div>
-<div class="pay"><b>🇸🇾 شام كاش - يوسف يحيى</b><div class="code">3d87b5cdbbe6cabc5f452accc368b93e</div><button class="y" onclick="cp('3d87b5cdbbe6cabc5f452accc368b93e')">📋 نسخ Sham Cash</button><button class="b" onclick="openPay('شام كاش')">💰 ادفع شام كاش</button></div>
-<div class="pay"><b>💎 USDT TRC20</b><div class="code">TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ</div><button class="y" onclick="cp('TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ')">📋 نسخ USDT</button><button class="b" onclick="openPay('USDT')">💎 ادفع USDT</button></div>
-<div class="pay"><b>💵 USD - Payeer / Western Union</b><button class="b" onclick="openPay('USD')">💵 ادفع USD</button></div>
-<div class="box"><h3 style="margin:0">👤 الإبداع</h3><p>يوسف يحيى - إدلب، سرمين<br>واتساب: +963997069385</p><button class="g" onclick="window.open('https://wa.me/963997069385','_blank')">💬 تواصل واتساب</button><button class="y" onclick="openAdmin()">👑 لوحة المدير - تأكيد الدفع</button></div>
-</div>
-<div id="orders" class="page"><div class="box"><h3>🛒 طلباتي ورصيدي</h3><p>رصيدك: <b id="bal2">0$</b></p><p id="ord">ما عندك طلبات بعد</p><button class="b" onclick="go('home')">رجوع</button></div></div>
-<a class="wa" href="https://wa.me/963997069385" target="_blank">💬</a>
-<div id="payM" class="modal" onclick="if(event.target.id=='payM')closePay()"><div class="mb"><h3 id="payT">💰 الإبداع</h3><p id="payI"></p><p style="background:#FFF3CD;padding:10px;border-radius:10px;font-size:13px">1- انسخ الرقم وادفع من تطبيقك<br>2- اكتب المبلغ ورقم العملية<br>3- كبس تأكيد - رصيدك بينضاف بعد ما أتأكد</p><select id="subS"><option>أسبوعي - 9$</option><option>شهري - 18$</option><option>شهرين - 37$</option><option>سنوي - 200$</option></select><input id="amt" placeholder="المبلغ - مثال: 18"><input id="tx" placeholder="رقم العملية"><input id="nm" placeholder="اسمك"><button class="y" onclick="confirmPay()">✅ تأكيد الدفع</button><button class="g" onclick="sendWA()">💬 ارسال اثبات واتساب</button><p onclick="closePay()" style="text-align:center;color:#888">إلغاء</p></div></div>
-<div id="addM" class="modal" onclick="if(event.target.id=='addM')closeAdd()"><div class="mb"><h3 id="addT">➕ اضافة</h3><input id="addI" placeholder="اكتب الاسم..."><button class="y" onclick="confirmAdd()">✅ اضافة</button><p onclick="closeAdd()" style="text-align:center;color:#888">إلغاء</p></div></div>
-<div id="admM" class="modal" onclick="if(event.target.id=='admM')closeAdmin()"><div class="mb"><h3>👑 لوحة المدير</h3><p id="admO">ما في طلبات</p><input id="admC" type="password" placeholder="كود المدير - 1234"><input id="admA" placeholder="المبلغ - مثال: 18"><button class="y" onclick="approve()">✅ تم اضافة رصيدك - تأكيد</button><button class="y" style="background:#ffcccc" onclick="reject()">❌ رفض</button><p onclick="closeAdmin()" style="text-align:center;color:#888">إغلاق</p></div></div>
-<div class="bot"><a href="#" onclick="go('home')">🏠<br>الرئيسية</a><a href="#" onclick="go('home')">🤖<br>صمم</a><a href="#" onclick="go('home')">🛍️<br>المتجر</a><a href="#" onclick="go('orders')">🛒<br>طلباتي</a><a href="https://wa.me/963997069385">💬<br>واتساب</a></div>
-<script>
-var balance=0,addT='قسم';
-function toast(m){var t=document.getElementById('toast');t.innerHTML=m;t.style.display='block';setTimeout(function(){t.style.display='none'},3000)}
-function go(id){var p=document.querySelectorAll('.page');for(var i=0;i<p.length;i++)p[i].classList.remove('on');document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
-function pick(e){var b=e.parentElement.querySelectorAll('.chip');for(var i=0;i<b.length;i++)b[i].classList.remove('on');e.classList.add('on')}
-function gen(){var t=document.getElementById('prompt').value;var n=document.getElementById('siteName').value||'موقعي';if(!t){toast('اكتب فكرتك أولاً ✍️');return}document.getElementById('prev').style.display='block';document.getElementById('prev').innerHTML='✅ تم إنشاء نصف موقعك مجاناً!<br>الموقع: '+n+'<br>فكرتك: '+t;toast('✨ تم توليد موقعك')}
-function sur(){var a=['موقع متجر ملابس','موقع مطعم برغر','موقع صالون','موقع شحن ألعاب','موقع عيادة'];document.getElementById('prompt').value='بدي '+a[Math.floor(Math.random()*a.length)];gen()}
-function save(){toast('تم الحفظ ✅')}
-function pub(){if(balance<=0){toast('⚠️ اشحن رصيدك أولاً');go('home');return}toast('🚀 تم نشر موقعك كامل 👑')}
-function addX(x){document.getElementById('prev').style.display='block';document.getElementById('prev').innerHTML+='<br>'+x;toast('تمت الاضافة ✅')}
-function openAdd(t){addT=t;document.getElementById('addT').innerHTML='➕ اضافة '+t;document.getElementById('addM').classList.add('show')}
-function closeAdd(){document.getElementById('addM').classList.remove('show')}
-function confirmAdd(){var v=document.getElementById('addI').value;if(!v){toast('اكتب الاسم');return}addX('➕ '+addT+': '+v);closeAdd()}
-function cart(n){var c=document.getElementById('cc');c.innerHTML=parseInt(c.innerHTML)+1;document.getElementById('cl').innerHTML+=' '+n+' - ';toast('تمت الاضافة للسلة 🛒 '+n)}
-function sea(v){var it=document.querySelectorAll('.p');for(var i=0;i<it.length;i++){it[i].style.display=it[i].getAttribute('data-n').indexOf(v)>-1?'block':'none'}}
-function choose(s){document.getElementById('ord').innerHTML='اخترت: '+s;openPay(s)}
-function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);toast('تم النسخ ✅')}
-function openPay(m){document.getElementById('payT').innerHTML='💰 الإبداع - '+m;if(m.indexOf('شام')>-1)document.getElementById('payI').innerHTML='Sham Cash:<br><b>3d87b5cdbbe6cabc5f452accc368b93e</b>';else if(m.indexOf('USDT')>-1)document.getElementById('payI').innerHTML='USDT:<br><b>TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ</b>';else if(m.indexOf('USD')>-1)document.getElementById('payI').innerHTML='USD - Payeer / Western Union';else document.getElementById('payI').innerHTML='اخترت: '+m;document.getElementById('payM').classList.add('show')}
-function closePay(){document.getElementById('payM').classList.remove('show')}
-function confirmPay(){var a=document.getElementById('amt').value;var s=document.getElementById('subS').value;var tx=document.getElementById('tx').value;var nm=document.getElementById('nm').value||'زبون';if(!a||!tx){toast('اكتب المبلغ ورقم العملية');return}document.getElementById('ord').innerHTML='⏳ بانتظار التأكيد<br>'+s+' - '+a+'$ - رقم العملية: '+tx+' - '+nm;document.getElementById('admO').innerHTML='طلب: '+nm+' - '+s+' - '+a+'$ - '+tx;closePay();go('orders');toast('⏳ تم استلام طلبك - بانتظار التأكيد')}
-function sendWA(){var a=document.getElementById('amt').value;var tx=document.getElementById('tx').value;var nm=document.getElementById('nm').value||'زبون';var s=document.getElementById('subS').value;window.open('https://wa.me/963997069385?text='+encodeURIComponent('مرحبا الإبداع ✨ بدي أكد دفعي - الاسم: '+nm+' - الاشتراك: '+s+' - المبلغ: '+a+'$ - رقم العملية: '+tx),'_blank')}
-function openAdmin(){document.getElementById('admM').classList.add('show')}
-function closeAdmin(){document.getElementById('admM').classList.remove('show')}
-function approve(){if(document.getElementById('admC').value!=='1234'){toast('❌ كود المدير غلط');return}var amt=document.getElementById('admA').value;if(!amt){toast('اكتب المبلغ');return}balance+=parseFloat(amt);document.getElementById('bal').innerHTML=balance+'$';document.getElementById('bal2').innerHTML=balance+'$';document.getElementById('balS').innerHTML='✅ رصيدك مفعل';document.getElementById('ord').innerHTML='✅ تم اضافة رصيدك - '+balance+'$';closeAdmin();go('orders');toast('✅ تم اضافة رصيدك - '+amt+'$')}
-function reject(){if(document.getElementById('admC').value!=='1234'){toast('❌ كود المدير غلط');return}document.getElementById('ord').innerHTML='❌ تم رفض الدفع - تواصل واتساب +963997069385';closeAdmin();toast('تم رفض الدفع')}
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الإبداع | بناء المواقع بالذكاء الاصطناعي</title>
+    <!-- تضمين مكتبة Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- شريط التنقل (Header) -->
+    <header class="bg-blue-900 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl">⚡</span>
+                <span class="text-2xl font-black tracking-wider text-amber-400">الإبداع</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 font-semibold">
+                <a href="#hero" class="hover:text-amber-400 transition">الرئيسية</a>
+                <a href="#features" class="hover:text-amber-400 transition">المميزات</a>
+                <a href="#pricing" class="hover:text-amber-400 transition">الأسعار</a>
+                <a href="#wallet" class="hover:text-amber-400 transition">شحن الرصيد</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button class="text-white hover:text-amber-400 font-semibold px-4 py-2">تسجيل الدخول</button>
+                <a href="#pricing" class="bg-amber-400 text-blue-900 font-bold px-5 py-2.5 rounded-xl shadow-lg hover:bg-amber-300 transition transform hover:-translate-y-0.5">ابدأ مجاناً</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="hero" class="bg-gradient-to-b from-blue-900 to-blue-800 text-white py-20 lg:py-28 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <span class="bg-blue-800/80 text-amber-400 border border-amber-400/30 text-sm font-bold px-4 py-1.5 rounded-full inline-block mb-6">الجيل الجديد من تطوير الويب بالذكاء الاصطناعي 🚀</span>
+            <h1 class="text-4xl sm:text-6xl font-black mb-6 leading-tight">
+                أنشئ موقعك الاحترافي في ثوانٍ معدودة باستخدام <span class="text-amber-400">الذكاء الاصطناعي</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+                فقط اكتب فكرة موقعك، وسيقوم نظام "الإبداع" بتصميم الكود، المحتوى، والتنسيق البصري بالكامل بدلاً منك.
+            </p>
+
+            <!-- صندوق إدخال الفكرة -->
+            <div class="bg-white p-3 rounded-2xl shadow-2xl max-w-2xl mx-auto flex flex-col sm:flex-row gap-3">
+                <input type="text" placeholder="اكتب فكرة موقعك هنا (مثال: متجر إلكتروني لبيع العطور الفاخرة...)" class="flex-grow px-4 py-3.5 rounded-xl text-slate-800 focus:outline-none text-right">
+                <button class="bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold px-8 py-3.5 rounded-xl transition shadow-md whitespace-nowrap">إنشاء الموقع ⚡</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات (Features) -->
+    <section id="features" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-black text-blue-950 mb-3">لماذا تختار منصة الإبداع؟</h2>
+            <p class="text-slate-600">نوفر لك أدوات ذكية تضعك في صدارة المنافسة الرقمية</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:border-amber-400 transition">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-2xl font-bold mb-6">⚡</div>
+                <h3 class="text-xl font-bold text-blue-950 mb-3">سرعة فائقة</h3>
+                <p class="text-slate-600 leading-relaxed">توليد أكواد نظيفة ومتجاوبة مع كافة الأجهزة خلال ثوانٍ معدودة وبدون خبرة برمجية.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:border-amber-400 transition">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl font-bold mb-6">🎨</div>
+                <h3 class="text-xl font-bold text-blue-950 mb-3">تصميمات عصرية</h3>
+                <p class="text-slate-600 leading-relaxed">ألوان متناسقة، واجهات مستخدم احترافية وتجربة تصفح فريدة تليق بعلامتك التجارية.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:border-amber-400 transition">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-2xl font-bold mb-6">🛠️</div>
+                <h3 class="text-xl font-bold text-blue-950 mb-3">تصدير وتعديل كامل</h3>
+                <p class="text-slate-600 leading-relaxed">إمكانية التعديل الحر على الأكواد وتصدير الموقع لنشره على خادمك الخاص بسهولة تامة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاشتراكات (Pricing) -->
+    <section id="pricing" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-black text-blue-950 mb-3">باقات الاشتراكات المرنة</h2>
+                <p class="text-slate-600">اختر الخطة التي تناسب احتياجات مشروعك الرقمي</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- أسبوع -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-500 mb-2">الباقة الأسبوعية</h3>
+                        <div class="text-4xl font-black text-blue-950 mb-6">$9 <span class="text-sm font-normal text-slate-500">/ أسبوع</span></div>
+                        <ul class="space-y-4 mb-8 text-slate-600 text-sm">
+                            <li class="flex items-center gap-2">✅ توليد 3 مواقع</li>
+                            <li class="flex items-center gap-2">✅ دعم فني أساسي</li>
+                            <li class="flex items-center gap-2">✅ تصدير الكود</li>
+                        </ul>
+                    </div>
+                    <button class="w-full bg-blue-900 hover:bg-blue-950 text-amber-400 font-bold py-3 rounded-xl transition">اختر الأسبوع</button>
+                </div>
+
+                <!-- شهر -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-500 mb-2">الباقة الشهرية</h3>
+                        <div class="text-4xl font-black text-blue-950 mb-6">$38 <span class="text-sm font-normal text-slate-500">/ شهر</span></div>
+                        <ul class="space-y-4 mb-8 text-slate-600 text-sm">
+                            <li class="flex items-center gap-2">✅ توليد 20 موقعاً</li>
+                            <li class="flex items-center gap-2">✅ ميزات الذكاء الاصطناعي المتقدمة</li>
+                            <li class="flex items-center gap-2">✅ دومين فرعي مجاني</li>
+                        </ul>
+                    </div>
+                    <button class="w-full bg-blue-900 hover:bg-blue-950 text-amber-400 font-bold py-3 rounded-xl transition">اختر الشهر</button>
+                </div>
+
+                <!-- شهرين -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-500 mb-2">الباقة المزدوجة</h3>
+                        <div class="text-4xl font-black text-blue-950 mb-6">$70 <span class="text-sm font-normal text-slate-500">/ شهرين</span></div>
+                        <ul class="space-y-4 mb-8 text-slate-600 text-sm">
+                            <li class="flex items-center gap-2">✅ مواقع غير محدودة</li>
+                            <li class="flex items-center gap-2">✅ دعم فني ذو أولوية</li>
+                            <li class="flex items-center gap-2">✅ إزالة حقوق منصة الإبداع</li>
+                        </ul>
+                    </div>
+                    <button class="w-full bg-blue-900 hover:bg-blue-950 text-amber-400 font-bold py-3 rounded-xl transition">اختر شهرين</button>
+                </div>
+
+                <!-- سنة (مميز) -->
+                <div class="bg-blue-900 text-white rounded-3xl p-8 shadow-xl relative flex flex-col justify-between border-2 border-amber-400">
+                    <span class="absolute -top-3 right-8 bg-amber-400 text-blue-950 text-xs font-black px-3 py-1 rounded-full">الأفضل والأوفر</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-blue-200 mb-2">الباقة السنوية</h3>
+                        <div class="text-4xl font-black text-amber-400 mb-6">$200 <span class="text-sm font-normal text-blue-200">/ سنة</span></div>
+                        <ul class="space-y-4 mb-8 text-blue-100 text-sm">
+                            <li class="flex items-center gap-2">⭐ كافة ميزات المنصة بلا حدود</li>
+                            <li class="flex items-center gap-2">⭐ استضافات مجانية مدى الحياة</li>
+                            <li class="flex items-center gap-2">⭐ دعم فني خاص 24/7</li>
+                        </ul>
+                    </div>
+                    <button class="w-full bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold py-3 rounded-xl transition shadow-lg">اختر السنة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم شحن الرصيد والدفع (Wallet & Payment) -->
+    <section id="wallet" class="py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-8 lg:p-12">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-black text-blue-950 mb-3">💳 شحن الرصيد وتفعيل الاشتراكات</h2>
+                <p class="text-slate-600">اختر طريقة الدفع المناسبة لك وقم بتعبئة رصيدك فورياً</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-10">
+                <!-- USDT Payment -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center font-bold">💎</div>
+                        <div>
+                            <h3 class="font-bold text-blue-950">العملات الرقمية (USDT)</h3>
+                            <p class="text-xs text-slate-500">شبكة TRC20 فقط</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs font-mono text-slate-600 break-all mb-3 select-all">
+                        TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ
+                    </div>
+                    <button onclick="navigator.clipboard.writeText('TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ'); alert('تم نسخ عنوان محفظة USDT بنجاح!');" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-2 rounded-lg text-sm transition">نسخ عنوان المحفظة 📋</button>
+                </div>
+
+                <!-- Sham Cash Payment -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-bold">💸</div>
+                        <div>
+                            <h3 class="font-bold text-blue-950">شام كاش (Sham Cash)</h3>
+                            <p class="text-xs text-slate-500">الدفع الفوري الآمن</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs font-mono text-slate-600 break-all mb-3 select-all">
+                        3d87b5cdbbe6cabc5f452accc368b93e
+                    </div>
+                    <button onclick="navigator.clipboard.writeText('3d87b5cdbbe6cabc5f452accc368b93e'); alert('تم نسخ رقم حساب شام كاش بنجاح!');" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-2 rounded-lg text-sm transition">نسخ رقم شام كاش 📋</button>
+                </div>
+            </div>
+
+            <!-- نموذج تأكيد الدفع -->
+            <form class="bg-blue-50/50 p-6 rounded-2xl border border-blue-100 space-y-4">
+                <h3 class="font-bold text-blue-950 text-lg mb-2">تأكيد عملية التحويل وإضافة الرصيد</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">المبلغ المحول ($)</label>
+                        <input type="number" placeholder="مثال: 38" class="w-full bg-white px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">رقم المعاملة / كود التحويل (TXID)</label>
+                        <input type="text" placeholder="أدخل رقم أو كود العملية" class="w-full bg-white px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">صورة إيصال التحويل (Screenshot)</label>
+                    <input type="file" class="w-full bg-white px-4 py-2 rounded-xl border border-slate-300 text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-100 file:text-blue-900 hover:file:bg-blue-200">
+                </div>
+                <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold py-3.5 rounded-xl transition shadow-md">تأكيد وإضافة الرصيد 🚀</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- الفوتر (Footer) -->
+    <footer class="bg-blue-950 text-white py-12 border-t border-blue-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">⚡</span>
+                <span class="text-xl font-black text-amber-400">الإبداع</span>
+            </div>
+            <p class="text-slate-400 text-sm">جميع الحقوق محفوظة لمنصة الإبداع للذكاء الاصطناعي © 2026</p>
+            <div class="flex gap-6 text-sm text-slate-400">
+                <a href="#" class="hover:text-amber-400 transition">الشروط والأحكام</a>
+                <a href="#" class="hover:text-amber-400 transition">الخصوصية</a>
+                <a href="#" class="hover:text-amber-400 transition">الدعم الفني</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
