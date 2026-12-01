@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدلب ستور | Idlib Store - شحن ألعاب وتطبيقات</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#0A1A3A;color:#fff;transition:.3s}
+body.light{background:#f2f2f2;color:#111}
+.bg{position:fixed;inset:0;z-index:-1;background:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200') center/cover;animation:zoom 15s infinite alternate;opacity:.35}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
+header{position:sticky;top:0;background:linear-gradient(90deg,#0A2A6B,#FFD700);padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+header h1{margin:0;font-size:22px;color:#fff} header h1 span{color:#FFD700}
+.btn{background:#FFD700;color:#000;border:0;padding:10px 15px;border-radius:20px;font-weight:bold;cursor:pointer}
+.btn-green{background:#25D366;color:#fff}
+.wrap{max-width:1000px;margin:auto;padding:15px}
+.hero{background:rgba(0,0,0,.6);border:2px solid #FFD700;border-radius:20px;padding:20px;text-align:center}
+.hero h2{color:#FFD700;font-size:28px;margin:5px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:15px 0}
+.tab{background:#142A5E;color:#fff;border:1px solid #FFD700;padding:10px 15px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.tab.active{background:#FFD700;color:#000}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;color:#111;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:10px;border:2px solid #FFD700}
+body:not(.light) .card{background:#12295A;color:#fff}
+.card img{width:100%;height:110px;object-fit:cover}
+.card h3{margin:8px 5px;font-size:15px}
+.card p{color:#FF8C00;font-weight:bold;margin:3px}
+.card select{width:90%;padding:7px;margin:5px;border-radius:8px}
+.card button{width:90%;background:#25D366;color:#fff;border:0;padding:9px;border-radius:10px;font-weight:bold;cursor:pointer}
+.box{background:#fff;color:#111;border-radius:15px;padding:15px;margin:15px 0;border:2px solid #FFD700}
+body:not(.light) .box{background:#12295A;color:#fff}
+input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc}
+.copy{background:#eee;padding:10px;border-radius:10px;word-break:break-all;display:flex;justify-content:space-between;gap:5px;align-items:center}
+.pay{display:none}.pay.show{display:block}
+footer{text-align:center;padding:20px;color:#aaa;font-size:13px}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header>
+<h1>إدلب ستور <span>👑 Idlib Store</span></h1>
+<div><button class="btn" onclick="toggleTheme()">🌙 / ☀️</button> <button class="btn" onclick="document.getElementById('login').style.display='block'">دخول</button></div>
+</header>
+
+<div class="wrap">
+<div class="hero">
+<h2>🔥 شحن كل الألعاب والتطبيقات 🔥</h2>
+<p>ببجي - فري فاير - روبلوكس - فورتنايت - نتفليكس - شاهد - بطاقات جوجل</p>
+<p>الدفع: USDT - شام كاش - تحويل مباشر</p>
+<button class="btn btn-green" onclick="window.open('https://wa.me/963997069385?text=مرحبا%20بدي%20اشحن','_blank')">💬 واتساب مباشر: 963997069385</button>
+<p style="font-size:13px;margin-top:10px">رصيدك: <b id="balance">0 $</b> | <button onclick="showPay()" style="background:#FFD700;border:0;padding:5px 10px;border-radius:10px;font-weight:bold">+ إضافة رصيد</button></p>
+</div>
+
+<div class="box pay" id="payBox">
+<h3>💰 إضافة رصيد - USDT / شام كاش</h3>
+<p>1- حوّل المبلغ، 2- ابعت لقطة شاشة واتساب، 3- منشحنلك فوراً</p>
+<p><b>🔹 شام كاش:</b></p>
+<div class="copy"><span id="sham">3d87b5cdbbe6cabc5f452accc368b93e</span><button onclick="copyText('sham')">نسخ</button></div>
+<p><b>🔹 USDT - TRC20:</b></p>
+<div class="copy"><span id="usdt">TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ</span><button onclick="copyText('usdt')">نسخ</button></div>
+<br><a href="https://wa.me/963997069385?text=حولت%20رصيد%20وبدي%20اشحن" target="_blank
