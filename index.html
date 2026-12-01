@@ -3,60 +3,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>إدلب ستور | Idlib Store - شحن ألعاب وتطبيقات</title>
+<title>IDLIB STORE - إدلب ستور</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#0A1A3A;color:#fff;transition:.3s}
-body.light{background:#f2f2f2;color:#111}
-.bg{position:fixed;inset:0;z-index:-1;background:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200') center/cover;animation:zoom 15s infinite alternate;opacity:.35}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
-header{position:sticky;top:0;background:linear-gradient(90deg,#0A2A6B,#FFD700);padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:10}
-header h1{margin:0;font-size:22px;color:#fff} header h1 span{color:#FFD700}
-.btn{background:#FFD700;color:#000;border:0;padding:10px 15px;border-radius:20px;font-weight:bold;cursor:pointer}
-.btn-green{background:#25D366;color:#fff}
-.wrap{max-width:1000px;margin:auto;padding:15px}
-.hero{background:rgba(0,0,0,.6);border:2px solid #FFD700;border-radius:20px;padding:20px;text-align:center}
-.hero h2{color:#FFD700;font-size:28px;margin:5px}
-.tabs{display:flex;gap:8px;overflow:auto;padding:15px 0}
-.tab{background:#142A5E;color:#fff;border:1px solid #FFD700;padding:10px 15px;border-radius:20px;white-space:nowrap;cursor:pointer}
-.tab.active{background:#FFD700;color:#000}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:#fff;color:#111;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:10px;border:2px solid #FFD700}
-body:not(.light) .card{background:#12295A;color:#fff}
-.card img{width:100%;height:110px;object-fit:cover}
-.card h3{margin:8px 5px;font-size:15px}
-.card p{color:#FF8C00;font-weight:bold;margin:3px}
-.card select{width:90%;padding:7px;margin:5px;border-radius:8px}
-.card button{width:90%;background:#25D366;color:#fff;border:0;padding:9px;border-radius:10px;font-weight:bold;cursor:pointer}
-.box{background:#fff;color:#111;border-radius:15px;padding:15px;margin:15px 0;border:2px solid #FFD700}
-body:not(.light) .box{background:#12295A;color:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#EAF0FF;padding-bottom:95px}
+.top{background:linear-gradient(135deg,#1A2A6C,#2E4ACB,#1A2A6C);color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 4px 15px rgba(0,0,0,.3)}
+.logo{background:linear-gradient(135deg,#FFD700,#FFC107);color:#1A2A6C;padding:8px 12px;font-weight:900;font-size:22px;border-radius:10px}
+.balance{background:#fff;color:#1A2A6C;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:13px}
+.menuBtn{background:#FFD700;border:0;border-radius:10px;padding:9px 12px;font-size:20px;cursor:pointer}
+.hero{margin:12px;border-radius:20px;overflow:hidden;position:relative;height:185px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,64,.9),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff}
+.hero h2{margin:0;font-size:28px}
+.hero h2 span{color:#FFD700}
+.hero p{margin:4px 0}
+.hero button{background:#FFD700;border:0;padding:10px 18px;border-radius:20px;font-weight:bold;margin-top:8px;width:140px;cursor:pointer}
+.search{margin:12px;background:#fff;border-radius:25px;display:flex;padding:4px;border:2px solid #FFD700}
+.search input{flex:1;border:0;outline:0;padding:11px;font-size:14px}
+.search button{background:#1A2A6C;color:#FFD700;border:0;border-radius:20px;padding:10px 18px;font-weight:bold}
+.cats{display:flex;gap:10px;overflow:auto;padding:5px 12px}
+.cat{min-width:74px;text-align:center;background:#fff;border-radius:16px;padding:10px 5px;cursor:pointer;border:2px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.cat.active{border-color:#FFD700;background:#FFF8DC}
+.cat div{font-size:28px}
+.cat span{font-size:12px;font-weight:bold}
+.sec{padding:12px}
+.sec h3{margin:0;color:#1A2A6C}
+.sec h3 span{color:#B8860B}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:2px solid #FFD700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.card .img{height:135px;position:relative}
+.card .img img{width:100%;height:100%;object-fit:cover;display:block}
+.card .brand{position:absolute;bottom:8px;left:8px;background:#1A2A6C;color:#FFD700;font-size:10px;font-weight:900;padding:4px 8px;border-radius:20px}
+.card .tag{position:absolute;top:8px;right:8px;background:#FFD700;color:#000;font-size:11px;font-weight:bold;padding:4px 8px;border-radius:20px}
+.card .in{padding:10px}
+.card h4{margin:0;color:#1A2A6C;font-size:15px}
+.card p{margin:4px 0;color:#888;font-size:12px}
+.card .row{display:flex;justify-content:space-between;align-items:center}
+.card b{color:#B8860B;font-size:16px}
+.card button{background:#1A2A6C;color:#FFD700;border:0;padding:9px 12px;border-radius:10px;font-weight:bold;cursor:pointer}
+.add{background:linear-gradient(135deg,#1A2A6C,#2E4ACB);color:#fff;border-radius:18px;margin:14px;padding:16px;border:2px solid #FFD700}
+.add h3{margin:0}
+.add .code{background:#fff;color:#000;padding:10px;border-radius:10px;word-break:break-all;font-size:13px;margin:6px 0}
+.add button{width:100%;background:#25D366;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#1A2A6C;display:flex;justify-content:space-around;padding:12px;z-index:20;border-radius:20px 20px 0 0;border-top:3px solid #FFD700}
+.bottom div{text-align:center;font-size:12px;color:#AAB4FF;cursor:pointer}
+.bottom div.active{color:#FFD700;font-weight:bold}
+#side{position:fixed;top:0;right:0;width:88%;max-width:360px;height:100%;background:#fff;z-index:99;transform:translateX(105%);transition:.3s;overflow:auto;padding:14px}
+#side.open{transform:translateX(0)}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:90}
+#overlay.show{display:block}
+.item{display:flex;justify-content:space-between;padding:15px 8px;border-bottom:1px solid #eee;cursor:pointer}
+.item.active{background:#FFF8DC;border-radius:10px}
+.page{display:none}
+.page.active{display:block}
+.box{background:#fff;border-radius:14px;padding:14px;margin:14px;border:2px solid #FFD700}
 input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc}
-.copy{background:#eee;padding:10px;border-radius:10px;word-break:break-all;display:flex;justify-content:space-between;gap:5px;align-items:center}
-.pay{display:none}.pay.show{display:block}
-footer{text-align:center;padding:20px;color:#aaa;font-size:13px}
 </style>
 </head>
 <body>
-<div class="bg"></div>
-<header>
-<h1>إدلب ستور <span>👑 Idlib Store</span></h1>
-<div><button class="btn" onclick="toggleTheme()">🌙 / ☀️</button> <button class="btn" onclick="document.getElementById('login').style.display='block'">دخول</button></div>
-</header>
 
-<div class="wrap">
-<div class="hero">
-<h2>🔥 شحن كل الألعاب والتطبيقات 🔥</h2>
-<p>ببجي - فري فاير - روبلوكس - فورتنايت - نتفليكس - شاهد - بطاقات جوجل</p>
-<p>الدفع: USDT - شام كاش - تحويل مباشر</p>
-<button class="btn btn-green" onclick="window.open('https://wa.me/963997069385?text=مرحبا%20بدي%20اشحن','_blank')">💬 واتساب مباشر: 963997069385</button>
-<p style="font-size:13px;margin-top:10px">رصيدك: <b id="balance">0 $</b> | <button onclick="showPay()" style="background:#FFD700;border:0;padding:5px 10px;border-radius:10px;font-weight:bold">+ إضافة رصيد</button></p>
+<div id="overlay" onclick="closeSide()"></div>
+
+<div id="side">
+<div style="text-align:center">
+<div style="font-size:55px">👑</div>
+<b style="font-size:24px;color:#1A2A6C">IDLIB STORE</b>
+<p>إدلب ستور | يوسف يحيى #2945<br>رصيد 0 $ | VIP 0</p>
+</div>
+<div style="background:#FFF59D;padding:8px;border-radius:20px;text-align:center;font-weight:bold;margin:10px">🔄 العملة الثانوية USD</div>
+<div class="item active" onclick="go('home',this)"><span>الرئيسية</span><span>🏠</span></div>
+<div class="item" onclick="go('notif',this)"><span>الاشعارات</span><span>🔔</span></div>
+<div class="item" onclick="go('add',this)"><span>اضافة رصيد</span><span>💰</span></div>
+<div class="item" onclick="go('pay',this)"><span>دفعاتي</span><span>💳</span></div>
+<div class="item" onclick="go('wallet',this)"><span>محفظتي</span><span>👛</span></div>
+<div class="item" onclick="go('orders',this)"><span>طلباتي</span><span>🛒</span></div>
+<div class="item" onclick="go('agents',this)"><span>وكلاؤنا</span><span>👥</span></div>
+<div class="item" onclick="go('protect',this)"><span>الحماية</span><span>🛡️</span></div>
+<div class="item" onclick="go('verify',this)"><span>تحقق الهوية</span><span>✅</span></div>
+<div class="item" onclick="go('about',this)"><span>من نحن</span><span>ℹ️</span></div>
 </div>
 
-<div class="box pay" id="payBox">
-<h3>💰 إضافة رصيد - USDT / شام كاش</h3>
-<p>1- حوّل المبلغ، 2- ابعت لقطة شاشة واتساب، 3- منشحنلك فوراً</p>
-<p><b>🔹 شام كاش:</b></p>
-<div class="copy"><span id="sham">3d87b5cdbbe6cabc5f452accc368b93e</span><button onclick="copyText('sham')">نسخ</button></div>
-<p><b>🔹 USDT - TRC20:</b></p>
-<div class="copy"><span id="usdt">TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ</span><button onclick="copyText('usdt')">نسخ</button></div>
-<br><a href="https://wa.me/963997069385?text=حولت%20رصيد%20وبدي%20اشحن" target="_blank
+<div class="top">
+<div class="logo">IDLIB STORE 👑</div>
+<div style="display:flex;gap:8px;align-items:center">
+<div class="balance">⊕ 0 $</div>
+<button class="menuBtn" onclick="openSide()">☰</button>
+</div>
+</div>
+
+<div id="home" class="page active">
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=80">
+<div class="ov">
+<p>أهلاً فيك في</p>
+<h2>IDLIB <span>STORE</span></h2>
+<p>إدلب ستور - شحن كل الألعاب والتطبيقات والبطاقات</p>
+<button onclick="window.open('https://wa.me/963997069385','_blank')">اشحن الآن 💬</button>
+</div>
+</div>
+
+<div class="search"><input id="s" placeholder="ابحث في IDLIB STORE... ببجي، فري فاير" oninput="render()"><button>🔍</button></div>
+
+<div class="cats">
+<div class="cat active" onclick="fcat('all',this)"><div>🏠</div><span>الكل</span></div>
+<div class="cat" onclick="fcat('games',this)"><div>🎮</div><span>ألعاب</span></div>
+<div class="cat" onclick="fcat('apps',this)"><div>📱</div><span>تطبيقات</span></div>
+<div class="cat" onclick="fcat('cards',this)"><div>💳</div><span>بطاقات</span></div>
+<div class="cat" onclick="fcat('pay',this)"><div>💰</div><span>شحن</span></div>
+<div class="cat" onclick="fcat('vip',this)"><div>⭐</div><span>اشتراكات</span></div>
+</div>
+
+<div class="sec"><h3>🔥 منتجات <span>IDLIB STORE</span> الأكثر مبيعاً</h3></div>
+<div class="grid" id="list"></div>
+
+<div class="add">
+<h3>👑 IDLIB STORE - اضافة رصيد</h3>
+<p>حوّل وبعت لقطة شاشة واتساب</p>
+<b>شام كاش:</b>
+<div class="code">3d87b5cdbbe6cabc5f452accc368b93e</div>
+<b>USDT - TRC20:</b>
+<div class="code">TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ</div>
+<button onclick="window.open('https://wa.me/963997069385?text=بدي اضيف رصيد في IDLIB STORE','_blank')">ارسل لقطة الشاشة واتساب 💬</button>
+</div>
+<p style="text-align:center;color:#888;font-size:12px">© IDLIB STORE - إدلب ستور - جميع الحقوق محفوظة</p>
+</div>
+
+<div id="notif" class="page"><div class="box"><h3>🔔 الاشعارات</h3><p>لا يوجد اشعارات جديدة في IDLIB STORE.</p></div></div>
+<div id="add" class="page"><div class="box"><h3>💰 اضافة رصيد - IDLIB STORE</h3><p><b>شام كاش:</b><br>3d87b5cdbbe6cabc5f452accc368b93e</p><p><b>USDT TRC20:</b><br>TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ</p><button style="width:100%;background:#25D366;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:bold" onclick="window.open('https://wa.me/963997069385','_blank')">واتساب</button></div></div>
+<div id="pay" class="page"><div class="box"><h3>💳 دفعاتي</h3><p>ما عندك دفعات بعد.</p></div></div>
+<div id="wallet" class="page"><div class="box"><h3>👛 محفظتي - IDLIB STORE</h3><p>رصيدك: <b>0 $</b></p></div></div>
+<div id="orders" class="page"><div class="box"><h3>🛒 طلباتي</h3><p>ما عندك طلبات بعد.</p></div></div>
+<div id="agents" class="page"><div class="box"><h3>👥 وكلاؤنا</h3><p>وكيل ادلب: 963997069385 - واتساب</p></div></div>
+<div id="protect" class="page"><div class="box"><h3>🛡️ الحماية</h3><p>حسابك محمي في IDLIB STORE. لا تشارك كودك مع حدا.</p></div></div>
+<div id="verify" class="page"><div class="box"><h3>✅ تحقق الهوية</h3><input placeholder="الاسم الكامل"><input placeholder="رقم الهوية"><button style="width:100%;background:#FFD700;border:0;padding:12px;border-radius:12px;font-weight:bold" onclick="alert('تم استلام طلب التحقق في IDLIB STORE')">ارسال للتحقق</button></div></div>
+<div id="about" class="page"><div class="box"><h3>ℹ️ من نحن - IDLIB STORE</h3><p>إدلب ستور - شحن كل الألعاب والتطبيقات والبطاقات والبنوك الرقمية. سريع وموثوق. واتساب: 963997069385</p></div></div>
+
+<div class="bottom">
+<div class="active" onclick="nav('home',this)">🏠<br>IDLIB STORE</div>
+<div onclick="nav('add',this)">💰<br>رصيد</div>
+<div onclick="nav('orders',this)">🛒<br>طلباتي</div>
+<div onclick="nav('wallet',this)">👛<br>محفظتي</div>
+<div onclick="nav('about',this)">👤<br>حسابي</div>
+</div>
+
+<script>
+function openSide(){document.getElementById('side').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeSide(){document.getElementById('side').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+function go(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.item').forEach(i=>i.classList.remove('active'));if(el)el.classList.add('active');closeSide();window.scrollTo(0,0)}
+function nav(id,el){go(id,null);document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('active'));el.classList.add('active')}
+
+const items=[
+{n:'ببجي موبايل 60 شدة',c:'games',p:'1 $',d:'IDLIB STORE - شحن رسمي فوري',tag:'الأكثر مبيعاً',img:'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80'},
+{n:'ببجي 325 شدة',c:'games',p:'5 $',d:'IDLIB STORE - شحن رسمي',tag:'عرض',img:'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80'},
+{n:'فري فاير 100 جوهرة',c:'games',p:'1 $',d:'IDLIB STORE - فوري',tag:'جديد',img:'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600&q=80'},
+{n:'روبلوكس 400',c:'games',p:'5 $',d:'IDLIB STORE',tag:'مميز',img:'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&q=80'},
+{n:'فورتنايت 1000',c:'games',p:'8 $',d:'IDLIB STORE - V-Bucks',tag:'',img:'https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=600&q=80'},
+{n:'نتفليكس شهر',c:'vip',p:'4 $',d:'IDLIB STORE - حساب خاص VIP',tag:'VIP',img:'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=600&q=80'},
+{n:'شاهد VIP',c:'vip',p:'3 $',d:'IDLIB STORE - شهر',tag:'',img:'https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=600&q=80'},
+{n:'يوتيوب بريميوم',c:'apps',p:'3 $',d:'IDLIB STORE - شهر',tag:'',img:'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&q=80'},
+{n:'تيك توك كوينز',c:'apps',p:'2 $',d:'IDLIB STORE - شحن',tag:'',img:'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600&q=80'},
+{n:'بطاقة جوجل 5$',c:'cards',p:'5 $',d:'IDLIB STORE - كود فوري',tag:'فوري',img:'https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=600&q=80'},
+{n:'بطاقة جوجل 10$',c:'cards',p:'10 $',d:'IDLIB STORE - كود فوري',tag:'',img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80'},
+{n:'بطاقة جوجل 25$',c:'cards',p:'25 $',d:'IDLIB STORE - كود فوري',tag:'',img:'https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=600&q=80'},
+{n:'شحن شام كاش',c:'pay',p:'حسب المبلغ',d:'IDLIB STORE - تحويل',tag:'',img:'https://images.unsplash.com/photo-1607863680198-23d4b2565df0?w=600&q=80'},
+{n:'شحن USDT',c:'pay',p:'حسب المبلغ',d:'IDLIB STORE - TRC20',tag:'',img:'https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=600&q=80'},
+{n:'ستيم 10$',c:'
